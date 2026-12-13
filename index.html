@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<hytml long="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+        content="width=device-width,
+        initial-scale=1.0">
+          <title>Цитаты</title>
+          <style>
+            body{
+                font-family: Georgia,serif;
+                background:#f0f0f5;
+                color:rgb(222, 9, 9)
+                display  flex;
+                flex-direction:column;
+                align-items:center;
+                justify-content:center;
+                min-height:100vh;
+                margin:0;
+                text-align:center;
+                padding:20px;
+            }
+          </style>
+        </head>
+        <body>
+            <blockquote id="quote"></blockquote>
+            <p id="author"></p>
+            <button onclick="nextQuote()"> Еще цитата </button>
+            <script>
+                const quotes = [
+                    {text: "Мы то, что мы делаем постояно",author:"Аристотель"},
+                    {text: "Пока мы откладываем жизнь, она проходит",author:"Марк Аврелий"}
+                ];
+                let last = -1;
+                function nextQuote() {
+                    let i;
+                    do {i =Math.floor(Math.random() * quotes.length);} while (i==last);
+                    last=i;
+                    document.getElementById("quote").textContent="<"+  quotes[i].text + ">";
+                    document.getElementById("author").textContent="-"+  quotes[i].author;
+                }
+                nextQuote()
+             </script>
+            </body>
+            </hytml>
+            
+
+            
